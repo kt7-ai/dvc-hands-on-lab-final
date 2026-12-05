@@ -4,6 +4,6 @@ prepare:
   seed: 42
 
 train:
-  C: 1.0
+  C: 0.1
   max_iter: 300
   seed: 42
