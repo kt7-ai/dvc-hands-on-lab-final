@@ -1,0 +1,9 @@
+# Pipeline hyperparameters & split settings tracked by DVC
+prepare:
+  test_size: 0.25
+  seed: 42
+
+train:
+  C: 1.0
+  max_iter: 300
+  seed: 42
