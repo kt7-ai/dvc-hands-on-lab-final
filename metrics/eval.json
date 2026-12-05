@@ -1,6 +1,6 @@
 {
   "roc_auc": 1.0,
-  "f1": 1.0,
-  "accuracy": 1.0,
-  "test_rows": 5
+  "f1": 0.8571,
+  "accuracy": 0.8333,
+  "test_rows": 6
 }

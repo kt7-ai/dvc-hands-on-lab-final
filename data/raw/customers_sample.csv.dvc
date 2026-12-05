@@ -1,5 +1,5 @@
 outs:
-- md5: ebc09754a336fb3c3b363ebbe93bcdc6
-  size: 668
+- md5: 12f9ab6a9d03dc886d892ea3303a677e
+  size: 786
   hash: md5
   path: customers_sample.csv
