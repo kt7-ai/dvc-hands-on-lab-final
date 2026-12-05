@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/customers_sample.csv
+      hash: md5
+      md5: ebc09754a336fb3c3b363ebbe93bcdc6
+      size: 668
+    - path: src/prepare.py
+      hash: md5
+      md5: 6b4248fa5b65a5cb28273c74a2b7362b
+      size: 948
+    params:
+      params.yaml:
+        prepare.seed: 42
+        prepare.test_size: 0.25
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 3605fa86b6f2d9e9a922a060b782e466.dir
+      size: 600
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 17a328ee2e44848c10b657a2b0429d6f
+      size: 421
+    - path: src/train.py
+      hash: md5
+      md5: 4875930cbc65f41b9b9055e525122b3d
+      size: 1394
+    params:
+      params.yaml:
+        train.C: 1.0
+        train.max_iter: 300
+        train.seed: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: b4168ba5fa57e6b08ca8a95e9d3ac353
+      size: 3329
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: cd0632e8406a6c803a08d1c22e1b11a1
+      size: 179
+    - path: models/model.joblib
+      hash: md5
+      md5: b4168ba5fa57e6b08ca8a95e9d3ac353
+      size: 3329
+    - path: src/evaluate.py
+      hash: md5
+      md5: 69c234627fe9b85fcc9e1369b3dc30d3
+      size: 994
+    outs:
+    - path: metrics/eval.json
+      hash: md5
+      md5: 3b1108263ba50714b06be10b8432723c
+      size: 71
